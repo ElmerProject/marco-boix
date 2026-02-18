@@ -8,6 +8,9 @@ const steps = [
   { number: 3, label: "Motivación" },
 ];
 
+const inputClasses =
+  "w-full rounded-lg border border-gray-border px-4 py-3 text-sm outline-none transition-colors focus:border-navy input-glow transition-shadow duration-200";
+
 export default function JoinForm() {
   const [currentStep, setCurrentStep] = useState(1);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
@@ -26,10 +29,29 @@ export default function JoinForm() {
   if (status === "sent") {
     return (
       <div className="text-center py-8">
-        <p className="text-lg font-semibold text-navy">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
+          <svg className="h-8 w-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M4.5 12.75l6 6 9-13.5"
+              pathLength={1}
+              strokeDasharray={1}
+              strokeDashoffset={1}
+              style={{ animation: "checkDraw 0.5s ease 0.2s forwards" }}
+            />
+          </svg>
+        </div>
+        <p
+          className="text-lg font-semibold text-navy"
+          style={{ opacity: 0, animation: "pageEnter 0.3s ease 0.3s forwards" }}
+        >
           Solicitud enviada correctamente
         </p>
-        <p className="mt-2 text-sm text-gray-text">
+        <p
+          className="mt-2 text-sm text-gray-text"
+          style={{ opacity: 0, animation: "pageEnter 0.3s ease 0.5s forwards" }}
+        >
           Revisaremos tu solicitud y te contactaremos pronto.
         </p>
       </div>
@@ -39,10 +61,10 @@ export default function JoinForm() {
   return (
     <div>
       {/* Step indicator */}
-      <div className="mb-8 flex items-center justify-between">
+      <div className="mb-8 flex items-center">
         {steps.map((step, i) => (
-          <div key={step.number} className="flex flex-1 items-center">
-            <div className="flex flex-col items-center">
+          <div key={step.number} className="flex items-center" style={{ flex: i < steps.length - 1 ? 1 : "none" }}>
+            <div className="flex flex-col items-center" style={{ minWidth: 60 }}>
               <div
                 className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold ${
                   step.number <= currentStep
@@ -52,7 +74,7 @@ export default function JoinForm() {
               >
                 {step.number}
               </div>
-              <span className="mt-1.5 text-sm font-medium text-gray-text">{step.label}</span>
+              <span className="mt-1.5 text-xs font-medium text-gray-text">{step.label}</span>
             </div>
             {i < steps.length - 1 && (
               <div className="relative mx-2 h-1 flex-1 overflow-hidden rounded-full bg-gray-border">
@@ -80,7 +102,7 @@ export default function JoinForm() {
                   type="text"
                   required
                   placeholder="Tu nombre"
-                  className="w-full rounded-lg border border-gray-border px-4 py-3 text-sm outline-none transition-colors focus:border-navy"
+                  className={inputClasses}
                 />
               </div>
               <div>
@@ -92,7 +114,7 @@ export default function JoinForm() {
                   type="text"
                   required
                   placeholder="Tus apellidos"
-                  className="w-full rounded-lg border border-gray-border px-4 py-3 text-sm outline-none transition-colors focus:border-navy"
+                  className={inputClasses}
                 />
               </div>
             </div>
@@ -105,7 +127,7 @@ export default function JoinForm() {
                 type="email"
                 required
                 placeholder="tu@email.com"
-                className="w-full rounded-lg border border-gray-border px-4 py-3 text-sm outline-none transition-colors focus:border-navy"
+                className={inputClasses}
               />
             </div>
           </>
@@ -122,7 +144,7 @@ export default function JoinForm() {
                 type="text"
                 required
                 placeholder="Ej: Ampliar mi red de contactos profesionales"
-                className="w-full rounded-lg border border-gray-border px-4 py-3 text-sm outline-none transition-colors focus:border-navy"
+                className={inputClasses}
               />
             </div>
             <div>
@@ -134,7 +156,7 @@ export default function JoinForm() {
                 type="text"
                 required
                 placeholder="Ej: Tecnología, Consultoría, Marketing..."
-                className="w-full rounded-lg border border-gray-border px-4 py-3 text-sm outline-none transition-colors focus:border-navy"
+                className={inputClasses}
               />
             </div>
           </>
@@ -150,17 +172,17 @@ export default function JoinForm() {
               rows={5}
               required
               placeholder="Cuéntanos qué te motiva..."
-              className="w-full resize-y rounded-lg border border-gray-border px-4 py-3 text-sm outline-none transition-colors focus:border-navy"
+              className={`${inputClasses} resize-y`}
             />
           </div>
         )}
 
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className={`flex gap-3 ${currentStep > 1 ? "justify-between" : "justify-end"}`}>
           {currentStep > 1 && (
             <button
               type="button"
               onClick={() => setCurrentStep(currentStep - 1)}
-              className="w-full rounded-lg border border-gray-border px-6 py-3 text-sm font-medium text-navy transition-colors hover:bg-gray-bg sm:w-auto"
+              className="rounded-lg border border-gray-border px-6 py-3 text-sm font-medium text-navy transition-colors hover:bg-gray-bg"
             >
               Atrás
             </button>
@@ -168,7 +190,7 @@ export default function JoinForm() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="w-full rounded-lg bg-navy px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-navy-light disabled:opacity-60 sm:w-auto"
+            className="btn-press rounded-lg bg-navy px-6 py-3 text-sm font-medium text-white transition-all duration-100 hover:bg-navy-light disabled:opacity-60"
           >
             {currentStep < 3
               ? "Siguiente"

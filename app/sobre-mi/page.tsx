@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import TimelineObserver from "./TimelineObserver";
 
 export const metadata: Metadata = {
   title: "Sobre mí — Marco Boix",
@@ -90,7 +91,7 @@ function AboutHero() {
 /* Inline SVG icons for each value */
 function CoherenciaIcon() {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-8 w-8">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-8 w-8 transition-colors duration-200">
       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
     </svg>
   );
@@ -98,7 +99,7 @@ function CoherenciaIcon() {
 
 function CongruenciaIcon() {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-8 w-8">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-8 w-8 transition-colors duration-200">
       <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25a2.25 2.25 0 0 1-2.25-2.25v-2.25Z" />
     </svg>
   );
@@ -106,7 +107,7 @@ function CongruenciaIcon() {
 
 function AutenticidadIcon() {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-8 w-8">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-8 w-8 transition-colors duration-200">
       <path strokeLinecap="round" strokeLinejoin="round" d="M15.182 15.182a4.5 4.5 0 0 1-6.364 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Z" />
     </svg>
   );
@@ -114,7 +115,7 @@ function AutenticidadIcon() {
 
 function EstructuraIcon() {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-8 w-8">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-8 w-8 transition-colors duration-200">
       <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" />
     </svg>
   );
@@ -157,12 +158,12 @@ function ValuesSection() {
           return (
             <div
               key={v.title}
-              className="flex gap-6 py-6 first:pt-0 last:pb-0"
+              className="group flex cursor-default gap-6 py-6 first:pt-0 last:pb-0 transition-all duration-200"
             >
-              <div className="shrink-0 pt-1 text-navy">
+              <div className="shrink-0 pt-1 text-navy transition-colors duration-200 group-hover:text-coral">
                 <Icon />
               </div>
-              <div>
+              <div className="transition-all duration-200 group-hover:pl-2">
                 <h3 className="text-lg font-bold text-navy">{v.title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-gray-text">
                   {v.description}
@@ -214,56 +215,74 @@ function TimelineSection() {
         Mi Trayectoria Profesional
       </h2>
       <div className="mx-auto max-w-2xl">
-        {items.map((item, i) => (
-          <div
-            key={i}
-            className="timeline-item relative flex gap-6 pb-10 last:pb-0"
-            style={{ animationDelay: `${i * 200}ms` }}
-          >
-            <div className="flex flex-col items-center">
-              <div
-                className={`shrink-0 rounded-full ${item.active ? "h-5 w-5 bg-coral" : "h-3 w-3 bg-navy/40"}`}
-              />
-              {i < items.length - 1 && (
-                <div
-                  className={`flex-1 rounded-full ${item.active ? "w-1.5 bg-coral/50" : "w-1.5 bg-gray-border"}`}
-                  style={item.active ? {
-                    background: "linear-gradient(to bottom, var(--color-coral, #e8614d), var(--color-gray-border, #e5e7eb))",
-                  } : undefined}
-                />
-              )}
-            </div>
-
+        <TimelineObserver>
+          {items.map((item, i) => (
             <div
-              className={`-mt-1 rounded-lg px-4 py-3 ${item.active ? "border-l-4 border-coral bg-coral/5" : ""}`}
+              key={i}
+              className="timeline-item relative flex gap-6 pb-10 last:pb-0"
             >
-              <h3 className={`font-bold ${item.active ? "text-navy" : "text-navy/70"}`}>
-                {item.title}
-              </h3>
-              <p className="mt-1 text-sm text-coral">{item.period}</p>
-              <p className={`mt-2 text-sm leading-relaxed ${item.active ? "text-gray-text" : "text-gray-text/70"}`}>
-                {item.description}
-              </p>
+              <div className="flex flex-col items-center">
+                <div
+                  className={`timeline-dot shrink-0 rounded-full ${item.active ? "h-5 w-5 bg-coral" : "h-3 w-3 bg-navy/40"}`}
+                />
+                {i < items.length - 1 && (
+                  <div
+                    className={`timeline-line flex-1 rounded-full ${item.active ? "w-1.5 bg-coral/50" : "w-1.5 bg-gray-border"}`}
+                    style={item.active ? {
+                      background: "linear-gradient(to bottom, var(--color-coral, #e8614d), var(--color-gray-border, #e5e7eb))",
+                    } : undefined}
+                  />
+                )}
+              </div>
+
+              <div
+                className={`timeline-card -mt-1 rounded-lg px-4 py-3 ${item.active ? "border-l-4 border-coral bg-coral/5" : ""}`}
+              >
+                <h3 className={`font-bold ${item.active ? "text-navy" : "text-navy/70"}`}>
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-sm text-coral">{item.period}</p>
+                <p className={`mt-2 text-sm leading-relaxed ${item.active ? "text-gray-text" : "text-gray-text/70"}`}>
+                  {item.description}
+                </p>
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </TimelineObserver>
       </div>
 
-      {/* Timeline fade-in animation */}
+      {/* Timeline scroll-triggered animation */}
       <style>{`
-        @keyframes timelineFadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
         .timeline-item {
           opacity: 0;
-          animation: timelineFadeIn 0.6s ease-out forwards;
+          transform: translateY(20px);
+        }
+        .timeline-item .timeline-dot {
+          transform: scale(0);
+          transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .timeline-item .timeline-line {
+          transform: scaleY(0);
+          transform-origin: top;
+          transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+        }
+        .timeline-item .timeline-card {
+          opacity: 0;
+          transition: opacity 0.5s ease 0.3s;
+        }
+        .timeline-item.is-visible {
+          opacity: 1;
+          transform: translateY(0);
+          transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .timeline-item.is-visible .timeline-dot {
+          transform: scale(1);
+        }
+        .timeline-item.is-visible .timeline-line {
+          transform: scaleY(1);
+        }
+        .timeline-item.is-visible .timeline-card {
+          opacity: 1;
         }
       `}</style>
     </section>
@@ -301,11 +320,11 @@ function AboutCTA() {
 
 export default function SobreMiPage() {
   return (
-    <>
+    <div className="page-enter">
       <AboutHero />
       <ValuesSection />
       <TimelineSection />
       <AboutCTA />
-    </>
+    </div>
   );
 }

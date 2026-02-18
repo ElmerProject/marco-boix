@@ -17,7 +17,16 @@ export default function Navbar() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setHasScrolled(window.scrollY > 10);
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          setHasScrolled(window.scrollY > 50);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -37,8 +46,8 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-white border-b border-gray-border transition-shadow duration-300 ${
-        hasScrolled ? "shadow-md" : ""
+      className={`sticky top-0 z-50 border-b border-gray-border transition-all duration-300 ${
+        hasScrolled ? "shadow-lg backdrop-blur-md bg-white/95" : "bg-white"
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
@@ -55,13 +64,20 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`nav-link text-sm transition-colors hover:text-navy ${
+              className={`group relative text-sm transition-colors hover:text-navy ${
                 isActive(link.href)
-                  ? "nav-link-active font-semibold text-navy"
+                  ? "font-semibold text-navy"
                   : "text-gray-text"
               }`}
             >
               {link.label}
+              <span
+                className={`absolute -bottom-1 left-0 h-0.5 w-full bg-coral transition-transform duration-200 origin-center ${
+                  isActive(link.href)
+                    ? "scale-x-100"
+                    : "scale-x-0 group-hover:scale-x-100"
+                }`}
+              />
             </Link>
           ))}
           <Link

@@ -1,18 +1,19 @@
 import Link from "next/link";
+import ScrollAnimations from "@/components/ScrollAnimations";
 
 function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-[#FAFAFA] py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-6 text-center">
         <h1
-          className="font-serif text-4xl font-bold leading-tight text-navy md:text-5xl lg:text-6xl"
-          style={{ animation: "fadeSlideUp 0.7s ease-out both" }}
+          className="hero-fade font-serif text-4xl font-bold leading-tight text-navy md:text-5xl lg:text-6xl"
+          style={{ animationDelay: "0ms" }}
         >
           Profesionalizar y humanizar el mensaje
         </h1>
         <p
-          className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-text md:text-xl"
-          style={{ animation: "fadeSlideUp 0.7s ease-out 0.15s both" }}
+          className="hero-fade mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-text md:text-xl"
+          style={{ animationDelay: "150ms" }}
         >
           Profesionaliza y humaniza tus mensajes de negocio con la metodología
           &lsquo;Crece, Consolida, Repite&rsquo; para construir relaciones
@@ -21,14 +22,15 @@ function HeroSection() {
 
         {/* CTA Buttons */}
         <div
-          className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row"
-          style={{ animation: "fadeSlideUp 0.7s ease-out 0.3s both" }}
+          className="hero-fade mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row"
+          style={{ animationDelay: "300ms" }}
         >
           <Link
             href="/metodologia#unete"
             className="inline-block rounded-lg bg-coral px-8 py-3.5 font-medium text-white transition-all duration-300 hover:bg-coral-hover hover:shadow-md"
           >
-            <span className="sm:hidden">Únete</span><span className="hidden sm:inline">Únete a mi red</span>
+            <span className="sm:hidden">Únete</span>
+            <span className="hidden sm:inline">Únete a mi red</span>
           </Link>
           <Link
             href="/metodologia"
@@ -41,7 +43,12 @@ function HeroSection() {
         {/* SVG chart — Crece → Consolida → Repite */}
         <div
           className="mx-auto mt-14 w-full max-w-lg md:max-w-2xl lg:max-w-3xl"
-          style={{ animation: "fadeSlideUp 0.7s ease-out 0.45s both" }}
+          data-parallax=""
+          style={{
+            animation: "fadeSlideUp 0.7s ease-out 0.45s both",
+            transform: "translateY(calc(var(--scroll-y, 0) * -0.02px))",
+            willChange: "transform",
+          }}
         >
           <svg
             viewBox="0 0 720 320"
@@ -185,10 +192,10 @@ function FeaturesSection() {
           ¿Qué ofrecemos?
         </h2>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {features.map((f) => (
+          {features.map((f, i) => (
             <div
               key={f.title}
-              className="rounded-2xl bg-white p-8 shadow-sm transition-shadow duration-300 hover:shadow-md"
+              className={`animate-on-scroll stagger-${i + 1} card-hover rounded-2xl bg-white p-8 shadow-sm`}
             >
               <div className="mb-4">
                 {f.icon}
@@ -256,16 +263,16 @@ function TestimonialsSection() {
         Lo que dicen de nosotros
       </h2>
       <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {testimonials.map((t) => (
+        {testimonials.map((t, i) => (
           <div
             key={t.name}
-            className="rounded-2xl bg-white p-8 shadow-sm transition-shadow duration-300 hover:shadow-md"
+            className={`animate-on-scroll stagger-${i + 1} card-hover rounded-2xl bg-white p-8 shadow-sm`}
           >
             <p className="italic leading-relaxed text-gray-text">
               {t.quote}
             </p>
             <div className="mt-6">
-              <p className="font-semibold text-navy">— {t.name}</p>
+              <p className="font-semibold text-navy">&mdash; {t.name}</p>
               <p className="text-sm text-gray-text">{t.role}</p>
             </div>
           </div>
@@ -294,7 +301,15 @@ function CTASection() {
         >
           Únete a mi red
         </Link>
-        <p className="mt-4 text-sm text-white/60">¿Tienes dudas? <a href="/contacto" className="text-coral underline underline-offset-2 hover:text-white transition-colors">Escríbenos</a></p>
+        <p className="mt-4 text-sm text-white/60">
+          ¿Tienes dudas?{" "}
+          <a
+            href="/contacto"
+            className="text-coral underline underline-offset-2 transition-colors hover:text-white"
+          >
+            Escríbenos
+          </a>
+        </p>
       </div>
     </section>
   );
@@ -302,8 +317,21 @@ function CTASection() {
 
 export default function HomePage() {
   return (
-    <>
-      <style dangerouslySetInnerHTML={{ __html: `
+    <div className="page-enter">
+      <ScrollAnimations />
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+        /* Hero stagger entrance */
+        @keyframes heroFade {
+          from { opacity: 0; transform: translateY(8px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-fade {
+          opacity: 0;
+          animation: heroFade 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
         @keyframes fadeSlideUp {
           from { opacity: 0; transform: translateY(20px); }
           to { opacity: 1; transform: translateY(0); }
@@ -382,12 +410,14 @@ export default function HomePage() {
         @keyframes labelUp {
           to { opacity: 1; transform: translateY(0); }
         }
-      ` }} />
+      `,
+        }}
+      />
       <HeroSection />
       <FeaturesSection />
       <NetworkSection />
       <TestimonialsSection />
       <CTASection />
-    </>
+    </div>
   );
 }

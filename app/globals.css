@@ -25,30 +25,6 @@ html {
 }
 
 @layer base {
-  /* Nav link hover underline animation */
-  .nav-link {
-    position: relative;
-  }
-
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--color-coral);
-    transition: width 0.3s ease;
-  }
-
-  .nav-link:hover::after {
-    width: 100%;
-  }
-
-  .nav-link-active::after {
-    width: 100%;
-  }
-
   *:focus-visible {
     outline: 2px solid var(--color-coral);
     outline-offset: 2px;
@@ -87,12 +63,74 @@ html {
   /* Scroll-triggered fade-in animation */
   .animate-on-scroll {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    transform: translateY(12px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .animate-on-scroll.is-visible {
     opacity: 1;
     transform: translateY(0);
   }
+
+  /* Stagger delays for card grids */
+  .stagger-1 { transition-delay: 0ms; }
+  .stagger-2 { transition-delay: 80ms; }
+  .stagger-3 { transition-delay: 160ms; }
+  .stagger-4 { transition-delay: 240ms; }
+
+  /* Card lift hover */
+  .card-hover {
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Input focus glow */
+  .input-glow:focus {
+    box-shadow: 0 0 0 3px rgba(232, 100, 74, 0.1);
+  }
+
+  /* Button press effect */
+  .btn-press:active {
+    transform: translateY(1px);
+  }
+}
+
+/* Page enter animation */
+@keyframes pageEnter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.page-enter {
+  animation: pageEnter 0.3s ease-out;
+}
+
+/* Success checkmark draw */
+@keyframes checkDraw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Newsletter success fade-scale */
+@keyframes fadeScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Typing cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+@keyframes cursorFade {
+  0%, 80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Calendar today ring pulse */
+@keyframes ringPulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--color-coral); }
+  50% { box-shadow: 0 0 0 4px var(--color-coral), 0 0 8px rgba(232, 100, 74, 0.3); }
 }

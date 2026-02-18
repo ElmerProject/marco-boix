@@ -72,7 +72,7 @@ export default function ContactForm() {
   }
 
   const inputBase =
-    "w-full rounded-lg border px-4 py-3 text-sm outline-none transition-all focus:border-coral focus:ring-2 focus:ring-coral/20";
+    "w-full rounded-lg border px-4 py-3 text-sm outline-none transition-all focus:border-coral focus:ring-2 focus:ring-coral/20 input-glow transition-shadow duration-200";
   const inputOk = "border-gray-border";
   const inputErr = "border-red-500 ring-2 ring-red-500/20";
 
@@ -81,13 +81,27 @@ export default function ContactForm() {
       <div className="rounded-2xl shadow-sm bg-white p-8 text-center">
         <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
           <svg className="h-8 w-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M4.5 12.75l6 6 9-13.5"
+              pathLength={1}
+              strokeDasharray={1}
+              strokeDashoffset={1}
+              style={{ animation: "checkDraw 0.5s ease 0.2s forwards" }}
+            />
           </svg>
         </div>
-        <p className="text-lg font-semibold text-navy">
+        <p
+          className="text-lg font-semibold text-navy"
+          style={{ opacity: 0, animation: "pageEnter 0.3s ease 0.3s forwards" }}
+        >
           Mensaje enviado correctamente
         </p>
-        <p className="mt-2 text-sm text-gray-text">
+        <p
+          className="mt-2 text-sm text-gray-text"
+          style={{ opacity: 0, animation: "pageEnter 0.3s ease 0.5s forwards" }}
+        >
           Te responderé lo antes posible.
         </p>
       </div>
@@ -211,7 +225,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full rounded-lg bg-coral py-3.5 text-sm font-medium text-white transition-colors hover:bg-coral-hover disabled:opacity-60"
+        className="btn-press w-full rounded-lg bg-coral py-3.5 text-sm font-medium text-white transition-all duration-100 hover:bg-coral-hover disabled:opacity-60"
       >
         {status === "sending" ? (
           <span className="flex items-center justify-center gap-2">

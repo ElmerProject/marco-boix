@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
+import ScrollAnimator from "@/components/ScrollAnimator";
 
 export const metadata: Metadata = {
   title: "Contacto — Marco Boix",
@@ -64,12 +65,12 @@ function ContactInfo() {
         Otras formas de conectar
       </h2>
       <div className="space-y-4">
-        {items.map((item) => (
+        {items.map((item, index) => (
           <div
             key={item.title}
-            className="flex items-center gap-4 rounded-2xl shadow-sm bg-white p-5"
+            className={`group flex items-center gap-4 rounded-2xl shadow-sm bg-white p-5 card-hover animate-on-scroll stagger-${index + 1}`}
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy transition-transform duration-300 group-hover:scale-105">
               {item.icon}
             </div>
             <div>
@@ -126,9 +127,9 @@ function ContactInfo() {
             return (
               <div
                 key={day}
-                className={`rounded py-2 text-sm transition-colors ${
+                className={`rounded py-2 text-sm transition-colors duration-150 ${
                   isToday
-                    ? "bg-coral text-white font-semibold ring-2 ring-coral ring-offset-2"
+                    ? "bg-coral text-white font-semibold ring-2 ring-coral ring-offset-2 animate-[ringPulse_1.5s_ease_1]"
                     : isPast
                       ? "text-gray-300 cursor-not-allowed"
                       : isWeekday
@@ -148,11 +149,21 @@ function ContactInfo() {
 
 export default function ContactoPage() {
   return (
-    <>
+    <div className="page-enter">
+      <ScrollAnimator />
+
       <section className="bg-navy py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-6">
           <h1 className="font-serif text-4xl font-bold text-white md:text-5xl">
             Hablemos
+            <span
+              className="ml-1 font-light text-coral"
+              style={{
+                animation: "blink 0.6s step-end 3, cursorFade 2s ease forwards",
+              }}
+            >
+              |
+            </span>
           </h1>
           <p className="mt-4 max-w-xl text-white/80">
             Estoy aquí para ayudarte a crecer. Contáctame a través del formulario o
@@ -172,6 +183,6 @@ export default function ContactoPage() {
           <ContactInfo />
         </div>
       </section>
-    </>
+    </div>
   );
 }
