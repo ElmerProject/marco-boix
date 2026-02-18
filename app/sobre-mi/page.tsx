@@ -18,13 +18,6 @@ export const metadata: Metadata = {
 function AboutHero() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-      <nav className="mb-6 text-sm text-gray-text" aria-label="Breadcrumb">
-        <ol className="flex items-center gap-2">
-          <li><a href="/" className="transition-colors hover:text-navy">Inicio</a></li>
-          <li aria-hidden="true">/</li>
-          <li className="font-medium text-navy">Sobre mí</li>
-        </ol>
-      </nav>
       <div className="grid items-center gap-12 md:grid-cols-2">
         {/* Portrait */}
         <div className="mx-auto md:mx-0">

@@ -151,13 +151,6 @@ export default function ContactoPage() {
     <>
       <section className="bg-navy py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-6">
-          <nav className="mb-4 text-sm text-white/60" aria-label="Breadcrumb">
-            <ol className="flex items-center gap-2">
-              <li><a href="/" className="transition-colors hover:text-white">Inicio</a></li>
-              <li aria-hidden="true">/</li>
-              <li className="text-white font-medium">Contacto</li>
-            </ol>
-          </nav>
           <h1 className="font-serif text-4xl font-bold text-white md:text-5xl">
             Hablemos
           </h1>

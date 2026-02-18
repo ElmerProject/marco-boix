@@ -19,13 +19,6 @@ function MetodologiaHero() {
   return (
     <section className="bg-gradient-to-b from-navy to-[#243558] py-16 md:py-24">
       <div className="mx-auto max-w-3xl px-6 text-center">
-        <nav className="mb-6 text-sm text-white/60" aria-label="Breadcrumb">
-          <ol className="flex items-center gap-2">
-            <li><a href="/" className="transition-colors hover:text-white">Inicio</a></li>
-            <li aria-hidden="true">/</li>
-            <li className="text-white font-medium">Metodología</li>
-          </ol>
-        </nav>
         <h1 className="font-serif text-4xl font-bold text-white md:text-5xl">
           Network para las buenas personas.
         </h1>
