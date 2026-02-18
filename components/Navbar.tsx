@@ -66,9 +66,9 @@ export default function Navbar() {
           ))}
           <Link
             href="/metodologia#unete"
-            className="rounded-full bg-coral px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-hover"
+            className="rounded-lg bg-coral px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-coral-hover"
           >
-            ÚNETE A MI RED
+            Únete a mi red
           </Link>
         </div>
 
@@ -130,10 +130,10 @@ export default function Navbar() {
         ))}
         <Link
           href="/metodologia#unete"
-          className="mt-2 block rounded-full bg-coral px-5 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-coral-hover"
+          className="mt-2 block rounded-lg bg-coral px-5 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-coral-hover"
           onClick={closeMenu}
         >
-          ÚNETE A MI RED
+          Únete a mi red
         </Link>
       </div>
     </header>

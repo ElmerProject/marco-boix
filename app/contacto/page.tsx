@@ -67,7 +67,7 @@ function ContactInfo() {
         {items.map((item) => (
           <div
             key={item.title}
-            className="flex items-center gap-4 rounded-xl border border-gray-border bg-white p-5"
+            className="flex items-center gap-4 rounded-2xl shadow-sm bg-white p-5"
           >
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy">
               {item.icon}
@@ -94,7 +94,7 @@ function ContactInfo() {
       <h2 className="mb-6 mt-10 text-xl font-bold text-navy">
         Agenda una llamada
       </h2>
-      <div className="rounded-xl border border-gray-border bg-white p-6">
+      <div className="rounded-2xl shadow-sm bg-white p-6">
         <div className="flex items-center justify-between rounded-lg bg-navy px-4 py-3 text-white">
           <button className="text-lg" aria-label="Mes anterior">&lsaquo;</button>
           <span className="text-sm font-semibold">Febrero 2026</span>

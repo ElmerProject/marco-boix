@@ -26,15 +26,14 @@ function AboutHero() {
         </ol>
       </nav>
       <div className="grid items-center gap-12 md:grid-cols-2">
-        {/* Portrait with decorative coral shape */}
-        <div className="relative mx-auto md:mx-0">
-          <div className="absolute -right-4 -bottom-4 h-full w-full rounded-2xl bg-coral/20" />
+        {/* Portrait */}
+        <div className="mx-auto md:mx-0">
           <Image
             src="/portrait.webp"
             alt="Marco Boix — Consultor de networking y comunicación empresarial"
             width={805}
             height={805}
-            className="relative aspect-[4/5] w-full max-w-sm rounded-2xl object-cover object-[center_15%]"
+            className="aspect-[4/5] w-full max-w-sm rounded-2xl object-cover object-[center_15%]"
             priority
           />
         </div>
@@ -45,23 +44,22 @@ function AboutHero() {
           </h1>
 
           {/* Social proof numbers */}
-          <div className="mt-6 flex flex-wrap gap-6">
-            <div>
-              <p className="text-2xl font-bold text-coral">10+</p>
+          <div className="mt-6 flex flex-wrap divide-x divide-gray-200">
+            <div className="px-6 first:pl-0">
+              <p className="text-2xl font-bold text-navy">10+</p>
               <p className="text-xs text-gray-text">Años de experiencia</p>
             </div>
-            <div>
-              <p className="text-2xl font-bold text-coral">500+</p>
+            <div className="px-6">
+              <p className="text-2xl font-bold text-navy">500+</p>
               <p className="text-xs text-gray-text">Profesionales formados</p>
             </div>
-            <div>
-              <p className="text-2xl font-bold text-coral">50+</p>
+            <div className="px-6">
+              <p className="text-2xl font-bold text-navy">50+</p>
               <p className="text-xs text-gray-text">Empresas asesoradas</p>
             </div>
           </div>
 
-          {/* Bio text with thicker border */}
-          <div className="mt-6 space-y-4 border-l-[6px] border-coral pl-6">
+          <div className="mt-6 space-y-4">
             <p className="leading-relaxed text-gray-text">
               Quiero rodearme de buenas personas. Esta es la base de mi filosofía
               profesional: construir una red sólida y auténtica donde la
@@ -155,28 +153,28 @@ function ValuesSection() {
     },
   ];
 
-  const borderColors = ["border-coral", "border-navy", "border-coral", "border-navy"];
-
   return (
     <section className="mx-auto max-w-6xl px-6 py-16">
       <h2 className="mb-10 text-center font-serif text-3xl font-bold text-navy md:text-4xl">
         Mis Valores
       </h2>
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="mx-auto max-w-2xl divide-y divide-gray-100">
         {values.map((v, i) => {
           const Icon = valueIcons[i];
           return (
             <div
               key={v.title}
-              className={`rounded-xl border border-gray-border border-t-4 ${borderColors[i]} bg-white p-8`}
+              className="flex gap-6 py-6 first:pt-0 last:pb-0"
             >
-              <div className="mb-4 text-coral">
+              <div className="shrink-0 pt-1 text-navy">
                 <Icon />
               </div>
-              <h3 className="mb-2 text-lg font-bold text-navy">{v.title}</h3>
-              <p className="text-sm leading-relaxed text-gray-text">
-                {v.description}
-              </p>
+              <div>
+                <h3 className="text-lg font-bold text-navy">{v.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-gray-text">
+                  {v.description}
+                </p>
+              </div>
             </div>
           );
         })}
@@ -231,7 +229,7 @@ function TimelineSection() {
           >
             <div className="flex flex-col items-center">
               <div
-                className={`shrink-0 rounded-full ${item.active ? "h-4 w-4 bg-coral animate-[pulse_2s_ease-in-out_infinite]" : "h-3 w-3 bg-navy/40"}`}
+                className={`shrink-0 rounded-full ${item.active ? "h-5 w-5 bg-coral" : "h-3 w-3 bg-navy/40"}`}
               />
               {i < items.length - 1 && (
                 <div
@@ -292,9 +290,9 @@ function AboutCTA() {
         </p>
         <Link
           href="/metodologia#unete"
-          className="mt-8 inline-block rounded-full bg-coral px-8 py-3 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-coral-hover"
+          className="mt-8 inline-block rounded-lg bg-coral px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-coral-hover"
         >
-          ÚNETE A MI RED
+          Únete a mi red
         </Link>
         <br />
         <Link

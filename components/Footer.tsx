@@ -40,7 +40,7 @@ export default function Footer() {
 
           {/* Column 2: Navigation links */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white/50">
+            <h3 className="mb-4 text-sm font-medium text-white/50">
               Navegación
             </h3>
             <ul className="space-y-3">
@@ -66,7 +66,7 @@ export default function Footer() {
 
           {/* Column 3: Social + contact */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white/50">
+            <h3 className="mb-4 text-sm font-medium text-white/50">
               Conecta
             </h3>
             <div className="mb-6 flex gap-4">
@@ -76,11 +76,11 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-coral"
+                className="text-white/70 transition-colors hover:text-coral"
               >
                 <svg
-                  width="18"
-                  height="18"
+                  width="20"
+                  height="20"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
@@ -94,11 +94,11 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Twitter / X"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-coral"
+                className="text-white/70 transition-colors hover:text-coral"
               >
                 <svg
-                  width="16"
-                  height="16"
+                  width="18"
+                  height="18"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
@@ -112,11 +112,11 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-coral"
+                className="text-white/70 transition-colors hover:text-coral"
               >
                 <svg
-                  width="18"
-                  height="18"
+                  width="20"
+                  height="20"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
@@ -132,7 +132,7 @@ export default function Footer() {
 
           {/* Column 4: Newsletter signup */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white/50">
+            <h3 className="mb-4 text-sm font-medium text-white/50">
               Mantente al día
             </h3>
             <p className="mb-4 text-sm leading-relaxed text-white/70">

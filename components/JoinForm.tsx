@@ -160,21 +160,21 @@ export default function JoinForm() {
             <button
               type="button"
               onClick={() => setCurrentStep(currentStep - 1)}
-              className="w-full rounded-lg border border-gray-border px-6 py-3 text-sm font-semibold text-navy transition-colors hover:bg-gray-bg sm:w-auto"
+              className="w-full rounded-lg border border-gray-border px-6 py-3 text-sm font-medium text-navy transition-colors hover:bg-gray-bg sm:w-auto"
             >
-              ATRÁS
+              Atrás
             </button>
           )}
           <button
             type="submit"
             disabled={status === "sending"}
-            className="w-full rounded-lg bg-navy px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-navy-light disabled:opacity-60 sm:w-auto"
+            className="w-full rounded-lg bg-navy px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-navy-light disabled:opacity-60 sm:w-auto"
           >
             {currentStep < 3
-              ? "SIGUIENTE"
+              ? "Siguiente"
               : status === "sending"
-                ? "ENVIANDO..."
-                : "ENVIAR SOLICITUD"}
+                ? "Enviando..."
+                : "Enviar solicitud"}
           </button>
         </div>
       </form>

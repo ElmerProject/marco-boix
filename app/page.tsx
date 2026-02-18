@@ -2,15 +2,8 @@ import Link from "next/link";
 
 function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#F8F9FA] via-[#FEF2EF] to-[#F0E6F6] py-16 md:py-24">
-      {/* Geometric decorative shapes */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-coral/5" />
-        <div className="absolute -right-16 top-1/4 h-56 w-56 rounded-full bg-navy/5" />
-        <div className="absolute bottom-0 left-1/3 h-40 w-40 rounded-full bg-coral/5" />
-      </div>
-
-      <div className="relative mx-auto max-w-6xl px-6 text-center">
+    <section className="relative overflow-hidden bg-[#FAFAFA] py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-6 text-center">
         <h1
           className="font-serif text-4xl font-bold leading-tight text-navy md:text-5xl lg:text-6xl"
           style={{ animation: "fadeSlideUp 0.7s ease-out both" }}
@@ -33,13 +26,13 @@ function HeroSection() {
         >
           <Link
             href="/metodologia#unete"
-            className="inline-block rounded-full bg-coral px-8 py-3.5 text-sm font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:scale-105 hover:bg-coral-hover hover:shadow-lg"
+            className="inline-block rounded-lg bg-coral px-8 py-3.5 font-medium text-white transition-all duration-300 hover:bg-coral-hover hover:shadow-md"
           >
-            <span className="sm:hidden">ÚNETE</span><span className="hidden sm:inline">Únete a mi red</span>
+            <span className="sm:hidden">Únete</span><span className="hidden sm:inline">Únete a mi red</span>
           </Link>
           <Link
             href="/metodologia"
-            className="inline-block rounded-full border-2 border-navy px-8 py-3.5 text-sm font-semibold uppercase tracking-wider text-navy transition-all duration-300 hover:scale-105 hover:bg-navy hover:text-white hover:shadow-lg"
+            className="inline-block rounded-lg border-2 border-navy px-8 py-3.5 font-medium text-navy transition-all duration-300 hover:bg-navy hover:text-white hover:shadow-md"
           >
             Descubre la metodología
           </Link>
@@ -155,42 +148,33 @@ function FeaturesSection() {
   const features = [
     {
       icon: (
-        <svg className="h-8 w-8 text-coral" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <svg className="h-10 w-10 text-navy" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 18L9 11.25l4.306 4.306a11.95 11.95 0 015.814-5.518l2.74-1.22m0 0l-5.94-2.281m5.94 2.28l-2.28 5.941" />
         </svg>
       ),
       title: "Crecimiento Estructurado",
       description:
         "Sigue un camino claro y repetible para escalar tu impacto profesional.",
-      iconBg: "bg-coral/10",
-      iconSize: "h-14 w-14",
-      topBorder: "border-t-4 border-t-coral",
     },
     {
       icon: (
-        <svg className="h-8 w-8 text-navy" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <svg className="h-10 w-10 text-navy" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
         </svg>
       ),
       title: "Relaciones Auténticas",
       description:
         "Construye una red poderosa basada en conexiones genuinas y valor mutuo.",
-      iconBg: "bg-navy/10",
-      iconSize: "h-16 w-16",
-      topBorder: "border-t-4 border-t-navy",
     },
     {
       icon: (
-        <svg className="h-8 w-8 text-[#7C3AED]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <svg className="h-10 w-10 text-navy" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
         </svg>
       ),
       title: "Metodología Accionable",
       description:
         "Implementa estrategias prácticas que humanizan tu mensaje y generan resultados.",
-      iconBg: "bg-[#F0E6F6]",
-      iconSize: "h-12 w-12",
-      topBorder: "border-t-4 border-t-[#7C3AED]",
     },
   ];
 
@@ -204,9 +188,9 @@ function FeaturesSection() {
           {features.map((f) => (
             <div
               key={f.title}
-              className={`rounded-xl border border-gray-border bg-white p-5 md:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg ${f.topBorder}`}
+              className="rounded-2xl bg-white p-8 shadow-sm transition-shadow duration-300 hover:shadow-md"
             >
-              <div className={`mb-4 inline-flex items-center justify-center rounded-full ${f.iconBg} ${f.iconSize}`}>
+              <div className="mb-4">
                 {f.icon}
               </div>
               <h3 className="mb-2 text-lg font-bold text-navy">{f.title}</h3>
@@ -221,15 +205,8 @@ function FeaturesSection() {
 
 function NetworkSection() {
   return (
-    <section className="relative overflow-hidden bg-pink-bg py-20 md:py-24">
-      {/* Decorative elements */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-12 top-8 h-48 w-48 rounded-full border-2 border-coral/10" />
-        <div className="absolute -left-8 bottom-12 h-32 w-32 rounded-full border-2 border-coral/10" />
-        <div className="absolute left-1/2 top-4 h-24 w-24 -translate-x-1/2 rounded-full bg-coral/5" />
-      </div>
-
-      <div className="relative mx-auto max-w-3xl px-6 text-center">
+    <section className="bg-pink-bg py-20 md:py-24">
+      <div className="mx-auto max-w-3xl px-6 text-center">
         <h2 className="font-serif text-3xl font-bold text-navy md:text-4xl">
           Network de las buenas personas
         </h2>
@@ -239,25 +216,10 @@ function NetworkSection() {
           fuertes se construyen sobre una base de confianza y valores compartidos.
           No se trata solo de lo que sabes, sino con quién construyes.
         </p>
-        <div className="mt-8 flex items-center justify-center gap-3">
-          {[
-            { color: "bg-coral", letter: "C" },
-            { color: "bg-navy", letter: "R" },
-            { color: "bg-coral", letter: "R" },
-          ].map((item, i) => (
-            <div key={i} className="flex items-center gap-3">
-              <div className={`flex h-12 w-12 items-center justify-center rounded-full ${item.color} text-lg font-bold text-white shadow-md`}>
-                {item.letter}
-              </div>
-              {i < 2 && (
-                <div className="h-0.5 w-8 bg-coral/30" />
-              )}
-            </div>
-          ))}
-        </div>
+        <div className="mx-auto mt-8 h-px w-16 bg-coral/40" />
         <Link
           href="/metodologia#unete"
-          className="mt-8 inline-block rounded-full bg-coral px-8 py-3.5 text-sm font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:scale-105 hover:bg-coral-hover hover:shadow-lg"
+          className="mt-8 inline-block rounded-lg bg-coral px-8 py-3.5 font-medium text-white transition-all duration-300 hover:bg-coral-hover hover:shadow-md"
         >
           Conoce la comunidad
         </Link>
@@ -273,24 +235,18 @@ function TestimonialsSection() {
       role: "CEO, InnovaTech",
       quote:
         "La metodología de Marco transformó nuestra forma de comunicar. Ahora conectamos de verdad con nuestros clientes y los resultados son evidentes.",
-      initial: "A",
-      color: "bg-coral",
     },
     {
       name: "Carlos Rodríguez",
       role: "Fundador, Soluciones Creativas",
       quote:
         "El enfoque en relaciones auténticas ha sido un cambio de juego para nuestro negocio. Crecimiento sostenible y una red de contactos invaluable.",
-      initial: "C",
-      color: "bg-navy",
     },
     {
       name: "Laura Martínez",
       role: "Directora de Marketing, NexGen",
       quote:
         "Gracias a la red de Marco encontré partners estratégicos que han acelerado nuestro crecimiento. La confianza y la calidad humana del grupo son incomparables.",
-      initial: "L",
-      color: "bg-[#7C3AED]",
     },
   ];
 
@@ -303,28 +259,15 @@ function TestimonialsSection() {
         {testimonials.map((t) => (
           <div
             key={t.name}
-            className="rounded-xl border border-gray-border bg-white p-5 md:p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+            className="rounded-2xl bg-white p-8 shadow-sm transition-shadow duration-300 hover:shadow-md"
           >
-            <div className="mb-6 flex items-center gap-4">
-              <div className={`flex h-12 w-12 items-center justify-center rounded-full ${t.color} text-lg font-bold text-white`}>
-                {t.initial}
-              </div>
-              <div>
-                <p className="font-semibold text-navy">{t.name}</p>
-                <p className="text-sm text-gray-text">{t.role}</p>
-              </div>
-            </div>
-            <div className="mb-3 flex gap-0.5 text-yellow-400">
-              {[...Array(5)].map((_, i) => (
-                <svg key={i} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
-                  <path fillRule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clipRule="evenodd" />
-                </svg>
-              ))}
-            </div>
-            <div className="font-serif text-6xl leading-none text-coral/30">&ldquo;</div>
-            <p className="-mt-4 line-clamp-4 italic leading-relaxed text-gray-text md:line-clamp-none">
+            <p className="italic leading-relaxed text-gray-text">
               {t.quote}
             </p>
+            <div className="mt-6">
+              <p className="font-semibold text-navy">— {t.name}</p>
+              <p className="text-sm text-gray-text">{t.role}</p>
+            </div>
           </div>
         ))}
       </div>
@@ -341,24 +284,15 @@ function CTASection() {
           "radial-gradient(circle at 20% 50%, rgba(232,101,74,0.08) 0%, transparent 50%), radial-gradient(circle at 80% 50%, rgba(255,255,255,0.04) 0%, transparent 50%)",
       }}
     >
-      {/* Subtle pattern overlay */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
-        }}
-      />
-
       <div className="relative mx-auto max-w-3xl px-6 text-center">
         <h2 className="font-serif text-3xl font-bold leading-snug text-white md:text-5xl">
           ¿Listo para escalar tu negocio a través de relaciones auténticas?
         </h2>
         <Link
           href="/metodologia#unete"
-          className="mt-8 inline-block rounded-full bg-coral px-8 py-3.5 text-sm font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:scale-105 hover:bg-coral-hover hover:shadow-lg"
+          className="mt-8 inline-block rounded-lg bg-coral px-8 py-3.5 font-medium text-white transition-all duration-300 hover:bg-coral-hover hover:shadow-md"
         >
-          ÚNETE A MI RED
+          Únete a mi red
         </Link>
         <p className="mt-4 text-sm text-white/60">¿Tienes dudas? <a href="/contacto" className="text-coral underline underline-offset-2 hover:text-white transition-colors">Escríbenos</a></p>
       </div>
